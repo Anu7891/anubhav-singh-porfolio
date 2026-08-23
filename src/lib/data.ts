@@ -278,8 +278,8 @@ export const projects: Project[] = projectOrder
   .filter((p): p is Project => Boolean(p));
 
 export const stats = [
-  { value: 3, suffix: "+", label: "Years experience" },
-  { value: 6, suffix: "", label: "Production storefronts" },
+  { value: 3.5, suffix: "+", label: "Years experience" },
+  { value: 8, suffix: "+", label: "Projects shipped" },
   { value: 2, suffix: "", label: "Payment gateways" },
   { value: 4, suffix: "", label: "Real-time & search stacks" },
 ];
