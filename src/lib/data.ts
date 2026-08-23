@@ -199,7 +199,7 @@ const projectList: Project[] = [
     name: "Ideal",
     url: "https://idealonline.app/",
     category: "Social + live commerce",
-    kind: "video & live-selling marketplace",
+    kind: "marketplace",
     description:
       "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, on a multi-tenant base that also powers sibling white-label storefronts.",
     tech: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "LiveKit", "Stripe", "Typesense", "MQTT"],
@@ -213,7 +213,7 @@ const projectList: Project[] = [
     tint: "violet",
     overview: {
       summary:
-        "Ideal is a US marketplace where brands and users buy, sell live, and sell via video. It runs on a multi-tenant base that also powers sibling white-label storefronts (Marchecentrale, Woenking). As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work on the shared base.",
+        "Ideal is a US marketplace where brands and users buy, sell live, and sell via video. It runs on a multi-tenant base that also powers sibling white-label storefronts (Marchecentrale, Wonking). As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work on the shared base.",
       role: "Frontend Developer · 2-person frontend team (end-to-end)",
       timeline: "2023–2024 · 3Embed (multi-tenant marketplace)",
       platform: "Multi-tenant base — Ideal + sibling storefronts",
