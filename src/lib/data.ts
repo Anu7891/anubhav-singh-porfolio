@@ -87,7 +87,7 @@ export const skillCategories = [
   { title: "Styling & UI", icon: "paint", pills: ["Tailwind CSS", "shadcn/ui", "Radix UI", "Material-UI", "styled-components", "SCSS/Sass", "Framer Motion", "Swiper"] },
   { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Typesense", "Puck CMS", "Builder.io", "i18next"] },
   { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets"] },
-  { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "JWT", "Node.js", "REST APIs"] },
+  { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "Supabase", "JWT", "Node.js", "REST APIs", "GraphQL"] },
   { title: "Tooling & DevOps", icon: "shield", pills: ["Git", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
   { title: "AI-assisted", icon: "rocket", pills: ["Cursor", "Claude", "GitHub Copilot"] },
 ];
