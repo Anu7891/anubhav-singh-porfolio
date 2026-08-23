@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { site } from "@/lib/data";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -9,7 +10,7 @@ const url = "https://anubhav-singh-porfolio.vercel.app";
 // Title ~52 chars and description ~150 chars — both inside Google's display limits.
 const title = "Anubhav Singh — Frontend Developer | React & Next.js";
 const description =
-  "Frontend developer — React, Next.js & TypeScript. 3+ years at 3Embed building fast, SEO-friendly commerce storefronts: Qykly, Paris Panini, TrulyFree.";
+  "Frontend developer — React, Next.js & TypeScript. 3+ years at 3Embed building fast, SEO-friendly commerce storefronts: Qykly, Paris Panini, TrulyFree, Ideal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
@@ -79,7 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans">
         <div className="glow-field" aria-hidden="true" />
-        {children}
+        <Providers>{children}</Providers>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
