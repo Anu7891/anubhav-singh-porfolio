@@ -203,11 +203,12 @@ const projectList: Project[] = [
     description:
       "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, on a multi-tenant base that also powers sibling white-label storefronts.",
     tech: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "LiveKit", "Stripe", "Typesense", "MQTT"],
+    image: "/projects/ideal-home.png",
     shots: [
-      { label: "social" },
-      { label: "live" },
-      { label: "product" },
-      { label: "profile" },
+      { label: "social", src: "/projects/ideal-social.png" },
+      { label: "live", src: "/projects/ideal-live.png" },
+      { label: "product", src: "/projects/ideal-product.png" },
+      { label: "profile", src: "/projects/ideal-profile.png" },
     ],
     tint: "violet",
     overview: {
@@ -270,7 +271,8 @@ const projectList: Project[] = [
 ];
 
 // Display order for the Projects section — edit this list to reorder.
-const projectOrder = ["Qykly", "Paris Panini", "TrulyFree", "Ideal"];
+// TrulyFree hidden for now — its entry is kept in projectList above; re-add "TrulyFree" here to show it again.
+const projectOrder = ["Qykly", "Paris Panini", "Ideal"];
 export const projects: Project[] = projectOrder
   .map((n) => projectList.find((p) => p.name === n))
   .filter((p): p is Project => Boolean(p));
