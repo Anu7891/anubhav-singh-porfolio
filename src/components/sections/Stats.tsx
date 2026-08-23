@@ -10,6 +10,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(0);
   const started = useRef(false);
+  const decimals = Number.isInteger(value) ? 0 : 1;
+  const fmt = (n: number) =>
+    n.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
   useEffect(() => {
     const node = ref.current;
@@ -22,7 +25,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
         const duration = 1400;
         const step = (t: number) => {
           const p = Math.min((t - t0) / duration, 1);
-          setDisplay(Math.round(value * (1 - Math.pow(1 - p, 3))));
+          setDisplay(value * (1 - Math.pow(1 - p, 3)));
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -36,7 +39,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref} className="text-5xl font-bold tracking-tight text-ink md:text-6xl">
-      {display.toLocaleString()}
+      {fmt(display)}
       <span className="text-cyan">{suffix}</span>
     </span>
   );
