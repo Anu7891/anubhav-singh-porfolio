@@ -57,7 +57,7 @@ export function Stats() {
   return (
     <Section id="achievements" ariaLabel="Achievements & impact">
       {/* Counters */}
-      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-line bg-panel px-6 py-8 text-center sm:grid-cols-3 sm:gap-10 sm:px-8">
+      <div className="grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 text-center lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label}>
             <Counter value={stat.value} suffix={stat.suffix} />
