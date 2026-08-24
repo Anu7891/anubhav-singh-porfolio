@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
 import { site, experience, skillCategories, projects, stats } from "@/lib/data";
 import { useUIStore } from "@/lib/store/ui";
 
@@ -96,22 +95,9 @@ export function ChatBot() {
   const panelRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // TanStack Query mutation — POSTs the conversation to /api/chat and exposes
-  // request/loading/error state (isPending drives the typing indicator).
-  const chat = useMutation({
-    mutationFn: async (history: Msg[]): Promise<string> => {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: history.map((m) => ({ role: m.from === "user" ? "user" : "assistant", content: m.text })),
-        }),
-      });
-      if (!res.ok) throw new Error("chat_unavailable");
-      return (await res.json()).reply ?? "";
-    },
-  });
-  const typing = chat.isPending;
+  // Local pending state drives the typing indicator; the POST to /api/chat is
+  // a plain fetch — no data-fetching library needed for a single request.
+  const [typing, setTyping] = useState(false);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -136,18 +122,30 @@ export function ChatBot() {
     };
   }, [open]);
 
-  const send = (text: string) => {
+  const send = async (text: string) => {
     const clean = text.trim();
     if (!clean || typing) return;
     const history = [...msgs, { from: "user" as const, text: clean }];
     setMsgs(history);
     setInput("");
-
-    chat.mutate(history, {
-      // Use the AI reply when available, else fall back to the offline answer().
-      onSuccess: (reply) => setMsgs((m) => [...m, { from: "bot", text: reply || answer(clean) }]),
-      onError: () => setMsgs((m) => [...m, { from: "bot", text: answer(clean) }]),
-    });
+    setTyping(true);
+    // Use the AI reply when available, else fall back to the offline answer().
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: history.map((m) => ({ role: m.from === "user" ? "user" : "assistant", content: m.text })),
+        }),
+      });
+      if (!res.ok) throw new Error("chat_unavailable");
+      const reply = (await res.json()).reply ?? "";
+      setMsgs((m) => [...m, { from: "bot", text: reply || answer(clean) }]);
+    } catch {
+      setMsgs((m) => [...m, { from: "bot", text: answer(clean) }]);
+    } finally {
+      setTyping(false);
+    }
   };
 
   return (
