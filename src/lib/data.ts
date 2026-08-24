@@ -127,12 +127,12 @@ const projectList: Project[] = [
     description:
       "A London-based food-ordering storefront serving authentic British cuisine, built on the multi-tenant NewKommerce platform — a Puck-driven homepage, Typesense-powered menu filtering, add-to-cart, product offers, dual-gateway checkout (Stripe + Razorpay) and real-time order updates over MQTT, on a fast, SEO-friendly Next.js front end.",
     tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Typesense", "Stripe", "Razorpay", "Puck", "MQTT", "Tailwind CSS"],
-    image: "/projects/paris-home.png",
+    image: "/projects/paris-home.webp",
     shots: [
-      { label: "listing", src: "/projects/paris-listing.png" },
-      { label: "product", src: "/projects/paris-product.png" },
-      { label: "cart", src: "/projects/paris-cart.png" },
-      { label: "wallet", src: "/projects/paris-wallet.png" },
+      { label: "listing", src: "/projects/paris-listing.webp" },
+      { label: "product", src: "/projects/paris-product.webp" },
+      { label: "cart", src: "/projects/paris-cart.webp" },
+      { label: "wallet", src: "/projects/paris-wallet.webp" },
     ],
     tint: "indigo",
     overview: {
@@ -164,12 +164,12 @@ const projectList: Project[] = [
     description:
       "A B2B corporate-gifting storefront on the multi-tenant Qykly platform. Businesses browse a curated catalog, build their own premium gift hampers and customize products, then check out with GST-ready billing and delivery or pickup. A Puck-driven homepage, PLP, PDP, hamper and product-customization flows and checkout, plus a React admin with pricing and customization modules. Next.js App Router with Redux Toolkit, a Puck page builder, Typesense instant search, i18next localization and a custom type-safe form system.",
     tech: ["Next.js 14", "TypeScript", "Redux Toolkit", "Radix UI", "Framer Motion", "Zod", "i18next", "Puck", "Docker"],
-    image: "/projects/qykly-home.png",
+    image: "/projects/qykly-home.webp",
     shots: [
-      { label: "listing", src: "/projects/qykly-listing.png" },
-      { label: "product", src: "/projects/qykly-product.png" },
-      { label: "builder", src: "/projects/qykly-builder.png" },
-      { label: "checkout", src: "/projects/qykly-checkout.png" },
+      { label: "listing", src: "/projects/qykly-listing.webp" },
+      { label: "product", src: "/projects/qykly-product.webp" },
+      { label: "builder", src: "/projects/qykly-builder.webp" },
+      { label: "checkout", src: "/projects/qykly-checkout.webp" },
     ],
     tint: "cyan",
     overview: {
@@ -203,12 +203,12 @@ const projectList: Project[] = [
     description:
       "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, on a multi-tenant base that also powers sibling white-label storefronts.",
     tech: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "LiveKit", "Stripe", "Typesense", "MQTT"],
-    image: "/projects/ideal-home.png",
+    image: "/projects/ideal-home.webp",
     shots: [
-      { label: "social", src: "/projects/ideal-social.png" },
-      { label: "live", src: "/projects/ideal-live.png" },
-      { label: "product", src: "/projects/ideal-product.png" },
-      { label: "profile", src: "/projects/ideal-profile.png" },
+      { label: "social", src: "/projects/ideal-social.webp" },
+      { label: "live", src: "/projects/ideal-live.webp" },
+      { label: "product", src: "/projects/ideal-product.webp" },
+      { label: "profile", src: "/projects/ideal-profile.webp" },
     ],
     tint: "violet",
     overview: {
@@ -240,12 +240,12 @@ const projectList: Project[] = [
     description:
       "A large US membership marketplace. I joined the existing storefront team to migrate the social experience from v1 to v2 — reworking the social flow's UI and wiring it to updated APIs — and to build out the live-selling module, as part of a 5-person frontend team on a production codebase.",
     tech: ["Next.js 12", "React 18", "Redux-Saga", "LiveKit", "REST APIs", "SCSS/Sass"],
-    image: "/projects/truly-home.png",
+    image: "/projects/truly-home.webp",
     shots: [
-      { label: "plp", src: "/projects/truly-shop.png" },
-      { label: "pdp", src: "/projects/truly-product.png" },
-      { label: "cart", src: "/projects/truly-cart.png" },
-      { label: "checkout", src: "/projects/truly-checkout.png" },
+      { label: "plp", src: "/projects/truly-shop.webp" },
+      { label: "pdp", src: "/projects/truly-product.webp" },
+      { label: "cart", src: "/projects/truly-cart.webp" },
+      { label: "checkout", src: "/projects/truly-checkout.webp" },
     ],
     tint: "cyan",
     overview: {
