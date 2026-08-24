@@ -89,7 +89,7 @@ export const skillCategories = [
   { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets"] },
   { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "Supabase", "JWT", "Node.js", "REST APIs", "GraphQL"] },
   { title: "Tooling & DevOps", icon: "shield", pills: ["Git", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
-  { title: "AI-assisted", icon: "rocket", pills: ["Cursor", "Claude", "GitHub Copilot"] },
+  { title: "AI-assisted", icon: "rocket", pills: ["Cursor", "Claude", "GitHub Copilot", "Prompt engineering"] },
 ];
 
 export type ProjectShot = { label: string; src?: string };
@@ -279,9 +279,9 @@ export const projects: Project[] = projectOrder
 
 export const stats = [
   { value: 3.5, suffix: "+", label: "Years experience" },
-  { value: 8, suffix: "+", label: "Projects shipped" },
-  { value: 2, suffix: "", label: "Payment gateways" },
-  { value: 4, suffix: "", label: "Real-time & search stacks" },
+  { value: 6, suffix: "+", label: "Projects shipped" },
+  { value: 10, suffix: "+", label: "Integrations shipped" },
+  { value: 30, suffix: "+", label: "Technologies" },
 ];
 
 // No fabricated testimonials or articles — add real ones here when you have them,
