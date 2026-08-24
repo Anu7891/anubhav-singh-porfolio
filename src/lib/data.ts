@@ -281,7 +281,7 @@ export const stats = [
   { value: 3.5, suffix: "+", label: "Years experience" },
   { value: 6, suffix: "+", label: "Projects shipped" },
   { value: 10, suffix: "+", label: "Integrations shipped" },
-  { value: 30, suffix: "+", label: "Technologies" },
+  { value: 20, suffix: "+", label: "Technologies" },
 ];
 
 // No fabricated testimonials or articles — add real ones here when you have them,
