@@ -355,6 +355,8 @@ button:disabled { cursor: not-allowed; }
 }
 .resume-fallback a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .resume-fallback a:hover { color: var(--indigo, #6366f1); }
+.resume-close { cursor: pointer; }
+.resume-close:hover { color: #fff; background: #ef4444; border-color: #ef4444; }
 
 /* ---- Typewriter caret ---- */
 .tw-caret {

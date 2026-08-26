@@ -98,6 +98,12 @@ export function ResumeButton() {
                     <path d="M6 3h7v7M13 3 7 9M11 9v4H3V5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
+                <button type="button" onClick={() => setOpen(false)} className="macwin-open resume-close" aria-label="Close résumé">
+                  Close
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                </button>
               </div>
             </div>
 
