@@ -77,6 +77,15 @@ const personSchema = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* Set the theme before paint — default light, honour a saved choice, no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
+          }}
+        />
+      </head>
       <body className="font-sans">
         <div className="glow-field" aria-hidden="true" />
         {children}

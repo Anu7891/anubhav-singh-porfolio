@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/data";
 
 export function Nav() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
-    const saved = (localStorage.getItem("theme") as "dark" | "light") || "dark";
+    const saved = (localStorage.getItem("theme") as "dark" | "light") || "light";
     setTheme(saved);
     document.documentElement.dataset.theme = saved;
   }, []);
