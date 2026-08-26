@@ -1,0 +1,117 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { site } from "@/lib/data";
+
+const RESUME_FILE = "Anubhav-Singh-Resume.pdf";
+
+export function ResumeButton() {
+  const [open, setOpen] = useState(false);
+  const winRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
+
+  // Escape closes; lock body scroll; move focus into the dialog and trap Tab.
+  useEffect(() => {
+    if (!open) return;
+    restoreRef.current = document.activeElement as HTMLElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const win = winRef.current;
+    const focusables = () =>
+      win
+        ? Array.from(
+            win.querySelectorAll<HTMLElement>(
+              'a[href],button:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])',
+            ),
+          )
+        : [];
+    focusables()[0]?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    addEventListener("keydown", onKey);
+    return () => {
+      removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      restoreRef.current?.focus?.();
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex h-13 items-center gap-2 rounded-full border border-line bg-panel px-7 text-[15px] font-medium text-ink transition-colors hover:border-indigo/50"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Resume
+      </button>
+
+      {open ? (
+        <div
+          className="macwin-backdrop"
+          onClick={() => setOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Résumé preview"
+        >
+          <div className="macwin resume-win" ref={winRef} onClick={(e) => e.stopPropagation()}>
+            <div className="macwin-bar">
+              <div className="macwin-lights">
+                <button type="button" className="macwin-light red" aria-label="Close résumé" onClick={() => setOpen(false)}>
+                  <svg viewBox="0 0 12 12" width={8} height={8} aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="rgba(0,0,0,.55)" strokeWidth={1.4} strokeLinecap="round" /></svg>
+                </button>
+                <span className="macwin-light yellow" aria-hidden="true" />
+                <span className="macwin-light green" aria-hidden="true" />
+              </div>
+              <div className="macwin-title">{RESUME_FILE}</div>
+              <div className="flex items-center gap-2">
+                <a href={site.resumeUrl} download={RESUME_FILE} className="macwin-open" aria-label="Download résumé PDF">
+                  Download
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+                <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="macwin-open" aria-label="Open résumé in a new tab">
+                  Open
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3h7v7M13 3 7 9M11 9v4H3V5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div className="macwin-body resume-body">
+              <iframe src={`${site.resumeUrl}#view=FitH`} title="Résumé preview" className="resume-frame" />
+              <p className="resume-fallback">
+                Can&apos;t see the résumé?{" "}
+                <a href={site.resumeUrl} download={RESUME_FILE}>Download the PDF</a> or{" "}
+                <a href={site.resumeUrl} target="_blank" rel="noreferrer">open it in a new tab</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

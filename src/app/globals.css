@@ -337,6 +337,24 @@ button:disabled { cursor: not-allowed; }
 .macwin-content { padding: 28px 30px 30px; }
 @media (min-width: 768px) { .macwin-content { padding: 34px 40px 40px; } }
 
+/* ---- Résumé preview window ---- */
+.resume-win { width: min(820px, 100%); }
+.resume-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.resume-frame {
+  width: 100%; flex: 1; min-height: 0; border: 0;
+  background: #fff;
+}
+.resume-fallback {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  font-size: 12.5px; color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.resume-fallback a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.resume-fallback a:hover { color: var(--indigo, #6366f1); }
+
 /* ---- Typewriter caret ---- */
 .tw-caret {
   display: inline-block;
