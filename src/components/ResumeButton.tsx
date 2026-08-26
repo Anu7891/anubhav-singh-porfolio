@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { site } from "@/lib/data";
 
 const RESUME_FILE = "Anubhav-Singh-Resume.pdf";
+// Hide Chrome's built-in PDF toolbar/side panel for a cleaner preview.
+const RESUME_SRC = `${site.resumeUrl}#toolbar=0&navpanes=0&view=FitH`;
 
 export function ResumeButton() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const winRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => setMounted(true), []);
 
   // Escape closes; lock body scroll; move focus into the dialog and trap Tab.
   useEffect(() => {
@@ -67,7 +73,8 @@ export function ResumeButton() {
         Resume
       </button>
 
-      {open ? (
+      {open && mounted
+        ? createPortal(
         <div
           className="macwin-backdrop"
           onClick={() => setOpen(false)}
@@ -108,7 +115,7 @@ export function ResumeButton() {
             </div>
 
             <div className="macwin-body resume-body">
-              <iframe src={`${site.resumeUrl}#view=FitH`} title="Résumé preview" className="resume-frame" />
+              <iframe src={RESUME_SRC} title="Résumé preview" className="resume-frame" />
               <p className="resume-fallback">
                 Can&apos;t see the résumé?{" "}
                 <a href={site.resumeUrl} download={RESUME_FILE}>Download the PDF</a> or{" "}
@@ -116,8 +123,10 @@ export function ResumeButton() {
               </p>
             </div>
           </div>
-        </div>
-      ) : null}
+        </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
