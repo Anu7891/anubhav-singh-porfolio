@@ -84,18 +84,18 @@ export function Contact() {
         subtitle="I'm open to frontend roles and freelance work. I usually reply within a day."
       />
       <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
-          <ul className="space-y-4">
+          <ul className="min-w-0 space-y-4">
             {channels.map((c, i) => {
               const inner = (
                 <span className="flex items-center gap-4">
-                  <IconBadge className="size-12 rounded-2xl shadow-sm">
+                  <IconBadge className="size-12 shrink-0 rounded-2xl shadow-sm">
                     {icons[c.icon]}
                   </IconBadge>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-xs font-semibold tracking-[0.18em] text-muted uppercase">
                       {c.label}
                     </span>
-                    <span className="mt-0.5 block font-semibold text-ink">{c.value}</span>
+                    <span className="mt-0.5 block font-semibold text-ink break-words">{c.value}</span>
                   </span>
                 </span>
               );
@@ -120,10 +120,10 @@ export function Contact() {
             })}
           </ul>
 
-          <Reveal delay={150}>
+          <Reveal delay={150} className="min-w-0">
             <form
               onSubmit={onSubmit}
-              className="rounded-3xl border border-line bg-panel p-8 md:p-10"
+              className="rounded-3xl border border-line bg-panel p-6 sm:p-8 md:p-10"
             >
               <div className="grid gap-6 md:grid-cols-2">
                 <label className="block">

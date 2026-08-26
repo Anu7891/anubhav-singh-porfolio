@@ -11,7 +11,7 @@ const socials = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden pb-10 pt-36 md:pt-44" aria-label="Introduction">
-      <div className="mx-auto w-full max-w-5xl px-6 text-center">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 text-center">
         <p className="animate-rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-5 py-2 text-sm text-muted">
           <span className="relative flex size-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />

@@ -65,6 +65,8 @@
 /* Single source of scroll offset for in-page anchors (nav is ~56px tall).
    Sections no longer set scroll-margin-top, so this doesn't double up. */
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Never allow sideways scroll on mobile, whatever a stray wide element does. */
+html, body { overflow-x: hidden; max-width: 100%; }
 
 body {
   background-color: var(--bg);
@@ -231,9 +233,10 @@ button:disabled { cursor: not-allowed; }
   background: rgba(4, 4, 8, 0.72);
   backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center;
-  padding: 20px;
+  padding: 16px;
   animation: macwin-fade 0.2s ease;
 }
+@media (min-width: 640px) { .macwin-backdrop { padding: 20px; } }
 .macwin {
   display: flex; flex-direction: column;
   width: min(920px, 100%);
@@ -286,14 +289,31 @@ button:disabled { cursor: not-allowed; }
   border-bottom: 1px solid var(--line);
 }
 
-/* ---- Overview image slider ---- */
+/* ---- Overview image slider (native swipe / scroll-snap) ---- */
 .macwin-slider { position: relative; border-bottom: 1px solid var(--line); background: #0d0d15; }
-.macwin-slide-btn { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+.macwin-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;           /* Firefox */
+}
+.macwin-track::-webkit-scrollbar { display: none; }  /* WebKit */
+.macwin-slide-btn {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in;
+}
 .macwin-slide-btn:focus-visible { outline: 2px solid var(--indigo, #6366f1); outline-offset: -2px; }
 .macwin-slide {
   width: 100%; display: block;
   aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top;
+  pointer-events: none;            /* let swipe gestures pass to the track */
 }
+/* Arrows are a desktop affordance; on touch/mobile the track swipes natively. */
+@media (max-width: 640px) { .macwin-nav { display: none; } }
 .macwin-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center;

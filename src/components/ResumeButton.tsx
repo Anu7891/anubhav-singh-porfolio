@@ -60,11 +60,24 @@ export function ResumeButton() {
     };
   }, [open]);
 
+  // Mobile browsers can't reliably render a PDF inside an iframe, so on small
+  // screens open it directly (native viewer / new tab) instead of the modal.
+  const handleClick = () => {
+    const isMobile =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 640px)").matches;
+    if (isMobile) {
+      window.open(site.resumeUrl, "_blank", "noopener,noreferrer");
+    } else {
+      setOpen(true);
+    }
+  };
+
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={handleClick}
         className="flex h-13 items-center gap-2 rounded-full border border-line bg-panel px-7 text-[15px] font-medium text-ink transition-colors hover:border-indigo/50"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">

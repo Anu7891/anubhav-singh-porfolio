@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { SectionHeader } from "../ui/SectionHeader";
-import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
@@ -87,13 +87,13 @@ function Visual({ p, onOpen }: { p: Project; onOpen: (src: string, label: string
 function Body({ p, index, onOpenOverview }: { p: Project; index: number; onOpenOverview: (p: Project) => void }) {
   const num = String(index + 1).padStart(2, "0");
   return (
-    <div className="flex flex-col justify-center p-7 md:p-10">
+    <div className="flex flex-col justify-center p-5 sm:p-7 md:p-10">
       <p className="mb-3.5 flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.12em] text-indigo uppercase">
         <span className="rounded-md border border-line px-2 py-0.5 text-muted">{num}</span>
         {p.category} <span className="text-muted">/ {p.kind}</span>
       </p>
       <h3 className="text-2xl font-bold tracking-tight text-ink md:text-3xl">{p.name}</h3>
-      <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
+      <p className="mt-3 line-clamp-3 leading-relaxed text-muted md:line-clamp-none">{p.description}</p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {p.tech.map((t) => (
           <Tag key={t}>{t}</Tag>
@@ -127,29 +127,56 @@ const labelNames: Record<string, string> = {
 const prettyLabel = (l: string) => labelNames[l] ?? l.charAt(0).toUpperCase() + l.slice(1);
 
 function Slider({ slides, alt, onOpen }: { slides: Slide[]; alt: string; onOpen: (src: string, label: string) => void }) {
+  const trackRef = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const n = slides.length;
-  const go = (d: number) => setI((v) => (v + d + n) % n);
+
+  // Scroll the snap track to a given slide (native smooth swipe target).
+  const scrollTo = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = (idx + n) % n;
+    track.scrollTo({ left: track.clientWidth * clamped, behavior: "smooth" });
+  };
+
+  // Derive the active slide from scroll position (drives dots + counter).
+  const onScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    if (idx !== i) setI(idx);
+  };
+
   if (n === 0) return null;
   return (
     <div className="macwin-slider">
-      <button type="button" className="macwin-slide-btn" onClick={() => onOpen(slides[i].src, slides[i].label)} aria-label={`Enlarge ${slides[i].label}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="macwin-slide" src={slides[i].src} alt={`${alt} — ${slides[i].label}`} />
-      </button>
-      <span className="macwin-label">{slides[i].label}</span>
+      <div className="macwin-track" ref={trackRef} onScroll={onScroll}>
+        {slides.map((s) => (
+          <button
+            key={s.src}
+            type="button"
+            className="macwin-slide-btn"
+            onClick={() => onOpen(s.src, s.label)}
+            aria-label={`Enlarge ${s.label}`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="macwin-slide" src={s.src} alt={`${alt} — ${s.label}`} loading="lazy" />
+          </button>
+        ))}
+      </div>
+      <span className="macwin-label">{slides[i]?.label}</span>
       {n > 1 ? (
         <>
           <span className="macwin-count">{i + 1} / {n}</span>
-          <button type="button" className="macwin-nav prev" aria-label="Previous image" onClick={() => go(-1)}>
+          <button type="button" className="macwin-nav prev" aria-label="Previous image" onClick={() => scrollTo(i - 1)}>
             <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className="macwin-nav next" aria-label="Next image" onClick={() => go(1)}>
+          <button type="button" className="macwin-nav next" aria-label="Next image" onClick={() => scrollTo(i + 1)}>
             <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <div className="macwin-dots">
             {slides.map((s, d) => (
-              <button key={d} type="button" className={`macwin-dot${d === i ? " active" : ""}`} aria-label={`Go to ${s.label}`} onClick={() => setI(d)} />
+              <button key={d} type="button" className={`macwin-dot${d === i ? " active" : ""}`} aria-label={`Go to ${s.label}`} onClick={() => scrollTo(d)} />
             ))}
           </div>
         </>
@@ -283,8 +310,11 @@ function ProjectModal({ p, onClose, onOpenImage }: { p: Project; onClose: () => 
 export function Projects() {
   const [zoom, setZoom] = useState<Slide | null>(null);
   const [active, setActive] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
   const openZoom = (src: string, label: string) => setZoom({ src, label });
   const restoreRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => setMounted(true), []);
 
   // Remember what was focused before any overlay opened, and restore it on close.
   useEffect(() => {
@@ -324,25 +354,29 @@ export function Projects() {
         title="Projects I've worked on."
         subtitle="Commerce storefronts I've worked on at 3Embed — e-commerce, B2B and food-ordering — as part of a small team."
       />
-      <div className="mt-12 flex flex-col gap-7">
+      {/* Mobile: full-bleed swipe carousel. md+: stacked rows. */}
+      <div className="mt-12 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-0 md:flex-col md:gap-7 md:overflow-visible md:px-0 md:pb-0">
           {projects.map((p, i) => {
             const reversed = i % 2 === 1;
             return (
-              <Reveal key={p.name}>
-                <article className="group grid overflow-hidden rounded-3xl border border-line bg-panel transition-colors hover:border-indigo/40 md:grid-cols-2">
+              <div key={p.name} className="w-[86%] shrink-0 snap-center sm:w-[70%] md:w-auto md:shrink-0 md:basis-auto">
+                <article className="group grid h-full overflow-hidden rounded-3xl border border-line bg-panel transition-colors hover:border-indigo/40 md:grid-cols-2">
                   <div className={reversed ? "md:order-2" : ""}>
                     <Visual p={p} onOpen={openZoom} />
                   </div>
                   <Body p={p} index={i} onOpenOverview={setActive} />
                 </article>
-              </Reveal>
+              </div>
             );
           })}
         </div>
 
-      {active ? <ProjectModal p={active} onClose={() => setActive(null)} onOpenImage={openZoom} /> : null}
+      {active && mounted
+        ? createPortal(<ProjectModal p={active} onClose={() => setActive(null)} onOpenImage={openZoom} />, document.body)
+        : null}
 
-      {zoom ? (
+      {zoom && mounted
+        ? createPortal(
         <div className="lightbox" onClick={() => setZoom(null)} role="dialog" aria-modal="true" aria-label={`Enlarged — ${zoom.label}`}>
           <button type="button" className="lightbox-close" aria-label="Close preview" autoFocus onClick={() => setZoom(null)}>
             <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -354,8 +388,10 @@ export function Projects() {
             <img src={zoom.src} alt={zoom.label} className="lightbox-img" />
             <figcaption className="lightbox-cap">{zoom.label}</figcaption>
           </figure>
-        </div>
-      ) : null}
+        </div>,
+            document.body,
+          )
+        : null}
     </Section>
   );
 }

@@ -8,7 +8,7 @@ export function Section({
   id,
   ariaLabel,
   className = "",
-  innerClassName = "mx-auto max-w-6xl px-6",
+  innerClassName = "mx-auto max-w-6xl px-4 sm:px-6",
   children,
 }: {
   id?: string;

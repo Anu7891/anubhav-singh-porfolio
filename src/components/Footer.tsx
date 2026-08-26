@@ -3,7 +3,7 @@ import { site } from "@/lib/data";
 export function Footer() {
   return (
     <footer className="border-t border-line py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-6 md:flex-row md:items-center">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:px-6 md:flex-row md:items-center">
         <p className="flex items-center gap-3 text-sm text-muted">
           <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo to-cyan text-[10px] font-bold text-white">
             {site.initials}
