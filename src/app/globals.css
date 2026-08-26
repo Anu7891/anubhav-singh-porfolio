@@ -204,6 +204,12 @@ button:disabled { cursor: not-allowed; }
 .shot-btn:focus-visible { outline: 2px solid var(--indigo, #6366f1); outline-offset: 2px; }
 .shot-img { aspect-ratio: 16 / 9.4; width: 100%; object-fit: cover; object-position: top; display: block; background: #0d0d15; }
 .shot-ph { aspect-ratio: 16 / 9.4; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); background: var(--tint-b, linear-gradient(160deg, #141537, #0b0b18)); }
+/* Mobile cards: taller screenshot, tighter frame padding, no 3D skew. */
+@media (max-width: 640px) {
+  .proj-visual { padding: 14px; }
+  .browser-frame { transform: none; }
+  .shot-img, .shot-ph { aspect-ratio: 4 / 3.2; }
+}
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(4, 4, 8, 0.94); backdrop-filter: blur(6px); display: flex; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; overscroll-behavior: contain; cursor: zoom-out; }
 @media (min-width: 768px) { .lightbox { padding: 40px; } }
 .lightbox-figure { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(1000px, 100%); max-width: 100%; margin: auto; cursor: default; }
@@ -312,8 +318,6 @@ button:disabled { cursor: not-allowed; }
   aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top;
   pointer-events: none;            /* let swipe gestures pass to the track */
 }
-/* Arrows are a desktop affordance; on touch/mobile the track swipes natively. */
-@media (max-width: 640px) { .macwin-nav { display: none; } }
 .macwin-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center;
@@ -327,6 +331,9 @@ button:disabled { cursor: not-allowed; }
 .macwin-nav:hover { background: rgba(10, 10, 16, 0.85); }
 .macwin-nav.prev { left: 12px; }
 .macwin-nav.next { right: 12px; }
+/* Arrows are a desktop affordance; on touch/mobile the track swipes natively.
+   Placed after the base .macwin-nav rules so it wins on source order. */
+@media (max-width: 640px) { .macwin-nav { display: none; } }
 .macwin-dots {
   position: absolute; left: 0; right: 0; bottom: 12px;
   display: flex; justify-content: center; gap: 7px;
