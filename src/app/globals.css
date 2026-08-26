@@ -338,7 +338,8 @@ button:disabled { cursor: not-allowed; }
 @media (min-width: 768px) { .macwin-content { padding: 34px 40px 40px; } }
 
 /* ---- Résumé preview window ---- */
-.resume-win { width: min(820px, 100%); }
+/* Match the project-overview window's footprint (see .macwin). */
+.resume-win { height: min(88vh, 820px); }
 .resume-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .resume-frame {
   width: 100%; flex: 1; min-height: 0; border: 0;
