@@ -20,7 +20,7 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For 3+ years I've been building production commerce platforms — e-commerce, B2B and food-ordering — with React, Next.js and TypeScript. I focus on performance and SEO, and I've cut a lot of repeat work by building reusable component systems and leaning on AI-assisted tools — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer at 3Embed Software Technologies. For nearly 4 years I've been building production commerce platforms — e-commerce, B2B and food-ordering — with React, Next.js and TypeScript. I focus on performance and SEO, and I've cut a lot of repeat work by building reusable component systems and leaning on AI-assisted tools — so features ship faster without dropping code quality.",
   cards: [
     { icon: "gauge", title: "Performance", sub: "Core Web Vitals, lazy loading, caching" },
     { icon: "search", title: "SEO", sub: "SSR/SSG, schema, sitemaps" },
@@ -278,7 +278,7 @@ export const projects: Project[] = projectOrder
   .filter((p): p is Project => Boolean(p));
 
 export const stats = [
-  { value: 3.5, suffix: "+", label: "Years experience" },
+  { value: 3.9, suffix: "+", label: "Years experience" },
   { value: 6, suffix: "+", label: "Projects shipped" },
   { value: 10, suffix: "+", label: "Integrations shipped" },
   { value: 6, suffix: "", label: "Production storefronts" },

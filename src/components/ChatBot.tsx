@@ -64,7 +64,7 @@ function answer(raw: string): string {
 
   if (has("year", "long", "since")) {
     const y = stats.find((s) => s.label.toLowerCase().includes("year"));
-    return `${y ? `${y.value}${y.suffix} years of experience` : "3+ years of experience"} — professionally since Oct 2022 at 3Embed, building for the web well before that.`;
+    return `${y ? `${y.value}${y.suffix} years of experience` : "nearly 4 years of experience"} — professionally since Oct 2022 at 3Embed, building for the web well before that.`;
   }
 
   if (has("who", "about", "yourself", "anubhav")) {
