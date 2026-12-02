@@ -20,9 +20,9 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — an e-commerce marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
   intro: [
-    "I'm a frontend developer with 4+ years building production commerce platforms with React, Next.js and TypeScript — a live US marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting.",
+    "I'm a frontend developer with 4+ years building production commerce platforms with React, Next.js and TypeScript — an e-commerce marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting.",
     "I care about fast pages, clean reusable components and code my team can review easily. I work AI-first with Claude Code, Cursor Agent and Grok bot, so features ship faster without dropping quality.",
   ],
   facts: [
@@ -41,7 +41,7 @@ export const about = {
 
 /* ---- Key achievements (kept honest — drawn from real project work) ---- */
 export const achievements = [
-  "Contributed to 6 production storefronts at 3Embed — a live US marketplace, social + live commerce and B2B gifting — each its own Next.js, React and Redux platform.",
+  "Contributed to 6 production storefronts at 3Embed — a live e-commerce marketplace, social + live commerce and B2B gifting — each its own Next.js, React and Redux platform.",
   "Owned the Social feed on the TrulyFree marketplace — shoppable video reels with HLS playback, comments, follows and post creation.",
   "Built reusable page-builder sections so marketing teams change live pages without a code release, covered by Jest + React Testing Library tests.",
   "Integrated payments (Stripe, Razorpay, Spreedly, Apple Pay, Google Pay) and instant search (Algolia, Typesense) into production storefronts.",
@@ -57,8 +57,8 @@ export const experience = [
     period: "Oct 2022 — Dec 2026",
     location: "Surat · On-site",
     points: [
-      "Built and maintained the frontend for 6 production commerce storefronts — a live US marketplace, social + live selling and B2B gifting — each its own Next.js platform, as part of a small frontend team.",
-      "On TrulyFree (live US marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed module, and delivered affiliate-portal features.",
+      "Built and maintained the frontend for 6 production commerce storefronts — a live e-commerce marketplace, social + live selling and B2B gifting — each its own Next.js platform, as part of a small frontend team.",
+      "On TrulyFree (live e-commerce marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed module, and delivered affiliate-portal features.",
       "Improved performance and SEO via static generation and ISR, code-splitting, structured data and dynamic sitemaps.",
       "Built reusable component libraries, Redux Toolkit / Redux-Saga state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
       "Integrated payment gateways (Stripe, Razorpay, Spreedly), Algolia/Typesense search, MQTT real-time updates, LiveKit live shopping and Puck-based CMS builders.",
@@ -98,7 +98,7 @@ export const skillCategories = [
   { title: "Styling & UI", icon: "paint", pills: ["Tailwind CSS", "shadcn/ui", "Radix UI", "Material-UI", "styled-components", "SCSS/Sass", "Framer Motion", "Swiper"] },
   { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Spreedly", "Apple / Google Pay", "Algolia", "Typesense", "Puck CMS", "Builder.io", "i18next"] },
   { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets", "HLS video"] },
-  { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "Supabase", "JWT", "Node.js", "REST APIs", "GraphQL"] },
+  { title: "APIs & auth", icon: "server", pills: ["REST APIs", "Axios interceptors", "JWT / token auth", "Guest sessions", "Firebase"] },
   { title: "Testing & DevOps", icon: "shield", pills: ["Jest", "React Testing Library", "Git", "Code review", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
   { title: "AI-assisted", icon: "rocket", pills: ["Claude Code", "Cursor Agent", "Grok bot", "Slack AI agent", "GitHub Copilot", "Prompt engineering"] },
 ];
@@ -221,7 +221,7 @@ const projectList: Project[] = [
     category: "Social + live commerce",
     kind: "marketplace",
     description:
-      "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, and built its first Stripe checkout.",
+      "A social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, and built its first Stripe checkout.",
     impact: [
       "Owned the Social module — feed, stories and store profiles.",
       "Built LiveKit-powered live selling where viewers shop in real time.",
@@ -239,7 +239,7 @@ const projectList: Project[] = [
     tint: "violet",
     overview: {
       summary:
-        "Ideal is a US marketplace where brands and users buy, sell live, and sell via video. As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work.",
+        "Ideal is a marketplace where brands and users buy, sell live, and sell via video. As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work.",
       role: "Frontend Developer · 2-person frontend team (end-to-end)",
       timeline: "2023–2024 · 3Embed (Ideal)",
       platform: "Ideal marketplace",
@@ -263,7 +263,7 @@ const projectList: Project[] = [
     category: "E-commerce",
     kind: "marketplace + affiliate portal",
     description:
-      "A live US marketplace for non-toxic products, plus Sherpa — the partner portal where creators share links, join brand campaigns and earn commission on the orders they bring in.",
+      "A live marketplace for non-toxic products, plus Sherpa — the partner portal where creators share links, join brand campaigns and earn commission on the orders they bring in.",
     impact: [
       "Owned the Social feed — shoppable video reels with HLS playback, comments, follows and post creation.",
       "Built reusable page-builder components so marketing launches live pages on its own, cutting page-launch time from days to hours, plus SEO-ready listing pages with ISR and Algolia search.",
@@ -281,7 +281,7 @@ const projectList: Project[] = [
     tint: "cyan",
     overview: {
       summary:
-        "TrulyFree is a large US membership marketplace for non-toxic products that takes real customer orders, with a companion partner portal (Sherpa) where creators and affiliates earn commission. On the customer site I owned the Social feed, built page-builder home-page sections and SEO-ready listing pages, and contributed to cart, checkout and order pages. On the partner portal I built campaign discovery, deal negotiation and dashboard features. I also reviewed and merged team pull requests and worked AI-first with Claude Code and Cursor Agent.",
+        "TrulyFree is a large membership marketplace for non-toxic products that takes real customer orders, with a companion partner portal (Sherpa) where creators and affiliates earn commission. On the customer site I owned the Social feed, built page-builder home-page sections and SEO-ready listing pages, and contributed to cart, checkout and order pages. On the partner portal I built campaign discovery, deal negotiation and dashboard features. I also reviewed and merged team pull requests and worked AI-first with Claude Code and Cursor Agent.",
       role: "Frontend Developer · 5-person frontend team",
       timeline: "2023–2026 · 3Embed (TrulyFree)",
       platform: "Customer storefront + Sherpa partner portal",
@@ -335,4 +335,65 @@ export const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
+];
+
+/* ---- Side builds: personal projects from github.com/Anu7891 (honest status on each) ---- */
+export type SideBuild = {
+  name: string;
+  status: "Live" | "Code on GitHub" | "In progress";
+  why: string;
+  description: string;
+  points: string[];
+  stack: string[];
+  repo: string;
+  live?: string;
+  preview: "image" | "kanban" | "engine";
+  image?: string;
+};
+
+export const sideBuilds: SideBuild[] = [
+  {
+    name: "Invoice App",
+    status: "Live",
+    why: "Built for a real transport business that was writing invoices by hand.",
+    description: "Mobile-friendly invoicing for transport & logistics — trips, weights, rates and GST in, a clean printable A4 invoice out.",
+    points: [
+      "Live A4 preview that matches the printed page, with Print / Save as PDF",
+      "Google sign-in with Firestore cloud sync that also works offline",
+      "Auto numbering, GST, amount in words, and paid / unpaid tracking",
+    ],
+    stack: ["React 18", "Firebase", "Firestore", "Tesseract.js OCR", "Jest", "GitHub Actions"],
+    repo: "https://github.com/Anu7891/My-Invoice-app",
+    live: "https://invoice-react-app-three.vercel.app/?demo",
+    preview: "image",
+    image: "/projects/invoice-editor.webp",
+  },
+  {
+    name: "FlowPilot",
+    status: "Code on GitHub",
+    why: "Built to learn the full stack behind the frontends I ship every day.",
+    description: "A full-stack project-management app — workspaces, a drag-and-drop task board, comments, invitations and notifications.",
+    points: [
+      "Kanban board with drag-and-drop ordering, list view, priority and due dates",
+      "Owner / Admin / Member / Guest roles checked on the server",
+      "JWT session cookies, Zod-validated API routes and an 8-step onboarding",
+    ],
+    stack: ["Next.js 14", "TypeScript", "TanStack Query", "Prisma", "PostgreSQL", "Zod"],
+    repo: "https://github.com/Anu7891/flowpilot-app",
+    preview: "kanban",
+  },
+  {
+    name: "AI Personal Finance",
+    status: "In progress",
+    why: "An AI finance copilot that explains your money but never invents a number.",
+    description: "Every figure comes from tested TypeScript functions; the AI only turns those results into plain language.",
+    points: [
+      "Phase 1 done: cash-flow, budget and goal engine in pure TypeScript",
+      "149 unit tests with 96% coverage pin every calculation",
+      "Next: database, API and Claude-powered explanations",
+    ],
+    stack: ["Next.js", "TypeScript", "Vitest", "Playwright", "Prisma", "Claude API"],
+    repo: "https://github.com/Anu7891/ai-personal-finance",
+    preview: "engine",
+  },
 ];

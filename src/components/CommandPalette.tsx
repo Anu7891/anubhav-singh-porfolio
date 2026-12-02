@@ -24,6 +24,7 @@ export function CommandPalette() {
     { label: "Open GitHub", hint: site.githubHandle, run: () => window.open(site.github) },
     { label: "Open LinkedIn", hint: site.linkedinHandle, run: () => window.open(site.linkedin) },
     { label: "Download résumé", hint: "PDF", run: () => window.open(site.resumeUrl) },
+    { label: "Try Invoice App demo", hint: "Live side build", run: () => window.open("https://invoice-react-app-three.vercel.app/?demo") },
   ];
 
   const filtered = actions.filter((a) =>
