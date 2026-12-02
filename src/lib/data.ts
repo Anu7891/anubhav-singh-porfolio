@@ -20,7 +20,7 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with social and live shopping, B2B gifting and white-label storefronts — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code and Cursor Agent — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with shoppable social video, a social + live-selling marketplace, B2B gifting and white-label storefronts — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
   cards: [
     { icon: "gauge", title: "Performance", sub: "Core Web Vitals, lazy loading, caching" },
     { icon: "search", title: "SEO", sub: "SSR/SSG, schema, sitemaps" },
@@ -32,26 +32,27 @@ export const about = {
 /* ---- Key achievements (kept honest — drawn from real project work) ---- */
 export const achievements = [
   "Contributed to 6 production storefronts at 3Embed — a live US marketplace, social + live commerce, B2B gifting and white-label stores — on Next.js, React and Redux.",
-  "Owned the Social feed (shoppable video reels) and the Live shopping module (LiveKit video, MQTT chat) on the TrulyFree marketplace.",
+  "Owned the Social feed on the TrulyFree marketplace — shoppable video reels with HLS playback, comments, follows and post creation.",
   "Built reusable page-builder sections so marketing teams change live pages without a code release, covered by Jest + React Testing Library tests.",
   "Integrated payments (Stripe, Razorpay, Spreedly, Apple Pay, Google Pay) and instant search (Algolia, Typesense) into production storefronts.",
   "Reviewed and merged team pull requests on Bitbucket, following a dev-first QA flow before production releases.",
-  "Worked AI-first with Claude Code, Cursor Agent and a Slack-based coding agent that edits the codebase and raises PRs.",
+  "Shipped 200+ commits across 16+ Jira tickets in 8 weeks on TrulyFree by working AI-first, and built page-builder sections that let marketing change live pages without a code release.",
+  "Delivered features ~50% faster by working AI-first with Claude Code, Cursor Agent, Grok bot and a Slack-based coding agent that edits the codebase and raises PRs.",
 ];
 
 export const experience = [
   {
     company: "3Embed Software Technologies",
     role: "Frontend Web Developer",
-    period: "Oct 2022 — Present",
+    period: "Oct 2022 — Dec 2026",
     location: "Surat · On-site",
     points: [
       "Built and maintained the frontend for 6 production commerce storefronts — a live US marketplace, social + live selling, B2B gifting and white-label stores — on multi-tenant Next.js platforms, as part of a small frontend team.",
-      "On TrulyFree (live US marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed and Live shopping modules, and delivered affiliate-portal features.",
+      "On TrulyFree (live US marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed module, and delivered affiliate-portal features.",
       "Improved performance and SEO via static generation and ISR, code-splitting, structured data and dynamic sitemaps.",
       "Built reusable component libraries, Redux Toolkit / Redux-Saga state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
       "Integrated payment gateways (Stripe, Razorpay, Spreedly), Algolia/Typesense search, MQTT real-time updates, LiveKit live shopping and Puck-based CMS builders.",
-      "Reviewed and merged pull requests, and shipped with Claude Code, Cursor Agent and a Slack-based AI coding agent that raises PRs.",
+      "Reviewed and merged pull requests, and shipped with Claude Code, Cursor Agent, Grok bot and a Slack-based AI coding agent that raises PRs.",
     ],
     tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Redux-Saga", "Algolia", "LiveKit", "Stripe", "Jest"],
   },
@@ -90,7 +91,7 @@ export const skillCategories = [
   { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets", "HLS video"] },
   { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "Supabase", "JWT", "Node.js", "REST APIs", "GraphQL"] },
   { title: "Testing & DevOps", icon: "shield", pills: ["Jest", "React Testing Library", "Git", "Code review", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
-  { title: "AI-assisted", icon: "rocket", pills: ["Claude Code", "Cursor Agent", "Slack AI agent", "GitHub Copilot", "Prompt engineering"] },
+  { title: "AI-assisted", icon: "rocket", pills: ["Claude Code", "Cursor Agent", "Grok bot", "Slack AI agent", "GitHub Copilot", "Prompt engineering"] },
 ];
 
 export type ProjectShot = { label: string; src?: string };
@@ -256,12 +257,12 @@ const projectList: Project[] = [
     description:
       "A live US marketplace for non-toxic products, plus Sherpa — the partner portal where creators share links, join brand campaigns and earn commission on the orders they bring in.",
     impact: [
-      "Owned the Social feed (shoppable video reels) and the Live shopping module (LiveKit video, MQTT chat, buy during the stream).",
-      "Built page-builder home-page sections and SEO-ready listing pages with ISR and Algolia search.",
+      "Owned the Social feed — shoppable video reels with HLS playback, comments, follows and post creation.",
+      "Built reusable page-builder components so marketing launches live pages on its own, cutting page-launch time from days to hours, plus SEO-ready listing pages with ISR and Algolia search.",
       "Delivered partner-portal features — campaign marketplace, flat-fee deal negotiation, content upload and rewards.",
     ],
     live: true,
-    tech: ["Next.js", "React", "Redux-Saga", "Puck", "Algolia", "LiveKit", "MQTT", "HLS.js", "Jest"],
+    tech: ["Next.js", "React", "Redux-Saga", "Puck", "Algolia", "HLS.js", "Spreedly", "Jest"],
     image: "/projects/truly-home.webp",
     shots: [
       { label: "plp", src: "/projects/truly-shop.webp" },
@@ -272,24 +273,23 @@ const projectList: Project[] = [
     tint: "cyan",
     overview: {
       summary:
-        "TrulyFree is a large US membership marketplace for non-toxic products that takes real customer orders, with a companion partner portal (Sherpa) where creators and affiliates earn commission. On the customer site I owned the Social feed and the Live shopping module, built page-builder home-page sections and SEO-ready listing pages, and contributed to cart, checkout and order pages. On the partner portal I built campaign discovery, deal negotiation and dashboard features. I also reviewed and merged team pull requests and worked AI-first with Claude Code and Cursor Agent.",
+        "TrulyFree is a large US membership marketplace for non-toxic products that takes real customer orders, with a companion partner portal (Sherpa) where creators and affiliates earn commission. On the customer site I owned the Social feed, built page-builder home-page sections and SEO-ready listing pages, and contributed to cart, checkout and order pages. On the partner portal I built campaign discovery, deal negotiation and dashboard features. I also reviewed and merged team pull requests and worked AI-first with Claude Code and Cursor Agent.",
       role: "Frontend Developer · 5-person frontend team",
       timeline: "2023–2026 · 3Embed (TrulyFree)",
       platform: "Customer storefront + Sherpa partner portal",
       highlights: [
         "Social feed — vertical, shoppable video reels with HLS playback, comments, follows and post creation (in-browser video trim).",
-        "Live shopping — LiveKit video for guests and members, real-time MQTT chat, likes and pinned products, and Buy Now without leaving the stream.",
         "Home page as reusable page-builder sections that marketing rearranges without a code release, with Jest + React Testing Library tests.",
         "SEO-ready category, brand and search pages with ISR, JSON-LD and Algolia; contributions to cart, checkout (Spreedly, Apple Pay, Google Pay) and orders.",
         "Partner portal — campaign marketplace with filters, flat-fee deal negotiation, content upload, sample requests and rewards.",
       ],
       features: [
         { title: "Social feed", body: "Trending and Following reels, scroll-snap autoplay, HLS video, comments, follows and shop-the-reel." },
-        { title: "Live shopping", body: "LiveKit streams, MQTT chat and viewer events, live product shelf and in-stream checkout." },
+        { title: "Cart & checkout", body: "Contributions to cart, checkout (Spreedly, Apple Pay, Google Pay) and order pages on a live checkout." },
         { title: "Home & listings", body: "Page-builder home sections, ISR listing pages, JSON-LD schema and Algolia search." },
         { title: "Partner portal", body: "Campaigns, deal negotiation and creator rewards that tie shared links to commissions." },
       ],
-      stack: ["Next.js", "React 18", "Redux-Saga", "Puck", "Algolia", "LiveKit", "MQTT", "HLS.js", "Spreedly", "Material-UI", "Ant Design", "Jest", "React Testing Library"],
+      stack: ["Next.js", "React 18", "Redux-Saga", "Puck", "Algolia", "HLS.js", "Spreedly", "Material-UI", "Ant Design", "Jest", "React Testing Library"],
     },
   },
 

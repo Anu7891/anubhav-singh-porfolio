@@ -5,6 +5,32 @@ import { navLinks, site } from "@/lib/data";
 
 export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("light");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("");
+
+  // Highlight the nav link of the section currently on screen.
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Mobile menu: close on Escape, and keep the page from scrolling behind it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     const saved = (localStorage.getItem("theme") as "dark" | "light") || "light";
@@ -49,13 +75,13 @@ export function Nav() {
       </a>
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-line bg-bg/70 px-3 backdrop-blur-md"
+        className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-line bg-bg/85 px-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
         <a href="#main" className="flex items-center gap-2.5 pl-1">
           <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo to-cyan text-xs font-bold text-white">
             {site.initials}
           </span>
-          <span className="text-[15px] font-semibold text-ink">{site.name}</span>
+          <span className="truncate text-[15px] font-semibold text-ink">{site.name}</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -63,7 +89,10 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-panel-strong hover:text-ink"
+                aria-current={activeId === link.href.slice(1) ? "true" : undefined}
+                className={`rounded-full px-4 py-2 text-sm transition-colors hover:bg-panel-strong hover:text-ink ${
+                  activeId === link.href.slice(1) ? "bg-panel-strong text-ink" : "text-muted"
+                }`}
               >
                 {link.label}
               </a>
@@ -95,8 +124,76 @@ export function Nav() {
               </svg>
             )}
           </button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="flex size-10 items-center justify-center rounded-full border border-line bg-panel text-ink transition-colors hover:border-indigo/50 lg:hidden"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
         </div>
       </nav>
+
+      {/* Mobile / tablet menu */}
+      {menuOpen ? (
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            tabIndex={-1}
+            className="fixed inset-0 -z-10 cursor-default bg-black/20 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div
+            id="mobile-menu"
+            className="mx-auto mt-2 max-w-5xl animate-fade-in rounded-3xl border border-line bg-bg/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
+          >
+            <ul className="grid">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-[15px] transition-colors hover:bg-panel-strong ${
+                      activeId === link.href.slice(1) ? "bg-panel-strong font-medium text-ink" : "text-ink/85"
+                    }`}
+                  >
+                    {link.label}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-muted">
+                      <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-2 pt-3">
+              <a
+                href={site.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-bg"
+              >
+                Resume
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="flex min-h-11 items-center justify-center rounded-full border border-line text-sm font-medium text-ink"
+              >
+                Email me
+              </a>
+            </div>
+          </div>
+        </>
+      ) : null}
     </header>
   );
 }

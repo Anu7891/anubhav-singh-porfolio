@@ -12,7 +12,7 @@ commerce platforms in React and Next.js. It includes case studies of live projec
 
 | Project | What it is | What I built |
 | --- | --- | --- |
-| [TrulyFree](https://www.trulyfree.com/) | Live US marketplace + Sherpa affiliate portal | Social feed (shoppable video reels), Live shopping (LiveKit + MQTT), page-builder home sections, SEO listing pages with Algolia, partner-portal campaigns and deals |
+| [TrulyFree](https://www.trulyfree.com/) | Live US marketplace + Sherpa affiliate portal | Social feed (shoppable video reels), page-builder home sections, SEO listing pages with Algolia, partner-portal campaigns and deals |
 | Qykly | B2B corporate-gifting SaaS | Hamper builder, product customization, GST-ready checkout, 3 self-serve admin modules |
 | [Ideal](https://idealonline.app/) | US social + live-commerce marketplace | Social module (feed, stories, profiles), LiveKit live selling, first Stripe checkout |
 
