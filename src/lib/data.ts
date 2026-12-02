@@ -20,18 +20,28 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with shoppable social video, a social + live-selling marketplace, B2B gifting and white-label storefronts — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
+  intro: [
+    "I'm a frontend developer with 4+ years building production commerce platforms with React, Next.js and TypeScript — a live US marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting.",
+    "I care about fast pages, clean reusable components and code my team can review easily. I work AI-first with Claude Code, Cursor Agent and Grok bot, so features ship faster without dropping quality.",
+  ],
+  facts: [
+    { label: "Experience", value: "4+ years" },
+    { label: "Storefronts shipped", value: "6 production" },
+    { label: "Last role", value: "3Embed Software" },
+    { label: "Based in", value: "Surat, India" },
+  ],
   cards: [
-    { icon: "gauge", title: "Performance", sub: "Core Web Vitals, lazy loading, caching" },
-    { icon: "search", title: "SEO", sub: "SSR/SSG, schema, sitemaps" },
-    { icon: "layers", title: "Scale", sub: "Multi-tenant, reusable components" },
-    { icon: "cart", title: "Commerce & real-time", sub: "Payments, search, WebSockets" },
+    { icon: "gauge", title: "Performance", sub: "Core Web Vitals, lazy loading, ISR and caching for fast storefronts." },
+    { icon: "search", title: "SEO", sub: "SSR/SSG, structured data and sitemaps so product pages rank." },
+    { icon: "layers", title: "Reusable UI", sub: "Component libraries and page-builder sections teams reuse." },
+    { icon: "cart", title: "Commerce & real-time", sub: "Payments, instant search, live video and WebSockets." },
   ],
 };
 
 /* ---- Key achievements (kept honest — drawn from real project work) ---- */
 export const achievements = [
-  "Contributed to 6 production storefronts at 3Embed — a live US marketplace, social + live commerce, B2B gifting and white-label stores — on Next.js, React and Redux.",
+  "Contributed to 6 production storefronts at 3Embed — a live US marketplace, social + live commerce and B2B gifting — each its own Next.js, React and Redux platform.",
   "Owned the Social feed on the TrulyFree marketplace — shoppable video reels with HLS playback, comments, follows and post creation.",
   "Built reusable page-builder sections so marketing teams change live pages without a code release, covered by Jest + React Testing Library tests.",
   "Integrated payments (Stripe, Razorpay, Spreedly, Apple Pay, Google Pay) and instant search (Algolia, Typesense) into production storefronts.",
@@ -47,7 +57,7 @@ export const experience = [
     period: "Oct 2022 — Dec 2026",
     location: "Surat · On-site",
     points: [
-      "Built and maintained the frontend for 6 production commerce storefronts — a live US marketplace, social + live selling, B2B gifting and white-label stores — on multi-tenant Next.js platforms, as part of a small frontend team.",
+      "Built and maintained the frontend for 6 production commerce storefronts — a live US marketplace, social + live selling and B2B gifting — each its own Next.js platform, as part of a small frontend team.",
       "On TrulyFree (live US marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed module, and delivered affiliate-portal features.",
       "Improved performance and SEO via static generation and ISR, code-splitting, structured data and dynamic sitemaps.",
       "Built reusable component libraries, Redux Toolkit / Redux-Saga state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
@@ -63,7 +73,6 @@ export const experience = [
     location: "Navsari, Gujarat",
     points: [
       "Mahatma Gandhi Institute of Technical Education and Research Center — CGPA 8.69 / 10.",
-      "Wrote my first production code here — and never stopped.",
     ],
     tech: ["Fundamentals", "JavaScript", "Problem solving"],
   },
@@ -80,7 +89,7 @@ export const coreSkills = [
 
 export const skillHighlights = {
   body: "Worked on multi-gateway checkout (Stripe · Razorpay · Spreedly), instant search with Algolia & Typesense, real-time updates over MQTT, LiveKit live shopping, shoppable video reels and Puck-based CMS pages.",
-  pills: ["Multi-tenant SaaS", "i18n / localization", "Static generation", "Design systems", "Core Web Vitals"],
+  pills: ["i18n / localization", "Static generation", "Design systems", "Core Web Vitals"],
 };
 
 export const skillCategories = [
@@ -131,7 +140,7 @@ const projectList: Project[] = [
     category: "Food commerce",
     kind: "NewKommerce",
     description:
-      "A London-based food-ordering storefront serving authentic British cuisine, built on the multi-tenant NewKommerce platform — a Puck-driven homepage, Typesense-powered menu filtering, add-to-cart, product offers, dual-gateway checkout (Stripe + Razorpay) and real-time order updates over MQTT, on a fast, SEO-friendly Next.js front end.",
+      "A London-based food-ordering storefront serving authentic British cuisine, built on the NewKommerce platform — a Puck-driven homepage, Typesense-powered menu filtering, add-to-cart, product offers, dual-gateway checkout (Stripe + Razorpay) and real-time order updates over MQTT, on a fast, SEO-friendly Next.js front end.",
     tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Typesense", "Stripe", "Razorpay", "Puck", "MQTT", "Tailwind CSS"],
     image: "/projects/paris-home.webp",
     shots: [
@@ -143,10 +152,10 @@ const projectList: Project[] = [
     tint: "indigo",
     overview: {
       summary:
-        "A London-based food-ordering storefront serving authentic British cuisine, built on the multi-tenant NewKommerce platform (one env-driven codebase powering several brands). As part of a 3-person frontend team I built the Puck-driven homepage and About page, Typesense filtering on the product listing, the add-to-cart flow and product offers, dual-gateway checkout with Stripe and Razorpay, and real-time order-status updates over MQTT.",
+        "A London-based food-ordering storefront serving authentic British cuisine, built on the NewKommerce platform. As part of a 3-person frontend team I built the Puck-driven homepage and About page, Typesense filtering on the product listing, the add-to-cart flow and product offers, dual-gateway checkout with Stripe and Razorpay, and real-time order-status updates over MQTT.",
       role: "Frontend Developer · 3-person frontend team",
       timeline: "2024 · 3Embed (NewKommerce)",
-      platform: "NewKommerce multi-tenant SaaS",
+      platform: "NewKommerce",
       highlights: [
         "Puck-driven homepage and About page — reusable blocks the content team edits without code.",
         "Typesense instant, typo-tolerant filtering on the menu/product listing.",
@@ -168,7 +177,7 @@ const projectList: Project[] = [
     category: "B2B commerce",
     kind: "corporate gifting SaaS",
     description:
-      "A B2B corporate-gifting storefront on the multi-tenant Qykly platform. Businesses browse a curated catalog, build their own premium gift hampers and customize products, then check out with GST-ready billing and delivery or pickup. A Puck-driven homepage, PLP, PDP, hamper and product-customization flows and checkout, plus a React admin with pricing and customization modules. Next.js App Router with Redux Toolkit, a Puck page builder, Typesense instant search, i18next localization and a custom type-safe form system.",
+      "A B2B corporate-gifting storefront on the Qykly platform. Businesses browse a curated catalog, build their own premium gift hampers and customize products, then check out with GST-ready billing and delivery or pickup. A Puck-driven homepage, PLP, PDP, hamper and product-customization flows and checkout, plus a React admin with pricing and customization modules. Next.js App Router with Redux Toolkit, a Puck page builder, Typesense instant search, i18next localization and a custom type-safe form system.",
     impact: [
       "Built the build-your-own-hamper flow and product customization for corporate gifts.",
       "Delivered the Puck homepage, PLP, PDP and GST-ready checkout end-to-end.",
@@ -188,7 +197,7 @@ const projectList: Project[] = [
         "Qykly is a B2B corporate-gifting platform. Businesses browse a curated catalog, assemble their own premium hampers with a guided builder, customize products, and place orders with GST-ready billing and delivery or pickup. As part of a 3-person frontend team I worked end-to-end — the Puck-driven homepage, product listing and detail pages, the hamper and product-customization flows and checkout — and extended the React admin panel with modules for customization pricing, hamper customization and product customization. Built on Next.js with Redux Toolkit and a custom type-safe form system.",
       role: "Frontend Developer · 3-person frontend team",
       timeline: "2024–2025 · 3Embed (Qykly)",
-      platform: "Qykly multi-tenant SaaS",
+      platform: "Qykly B2B SaaS",
       highlights: [
         "Puck-driven homepage — reusable blocks the team edits visually, no code changes.",
         "Build-your-own-hamper flow — a step-by-step builder for custom corporate gifts.",
@@ -212,11 +221,11 @@ const projectList: Project[] = [
     category: "Social + live commerce",
     kind: "marketplace",
     description:
-      "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, on a multi-tenant base that also powers sibling white-label storefronts.",
+      "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, and built its first Stripe checkout.",
     impact: [
       "Owned the Social module — feed, stories and store profiles.",
       "Built LiveKit-powered live selling where viewers shop in real time.",
-      "Did the first Stripe checkout on the shared multi-tenant base.",
+      "Built the platform's first Stripe checkout.",
     ],
     live: true,
     tech: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "LiveKit", "Stripe", "Typesense", "MQTT"],
@@ -230,20 +239,19 @@ const projectList: Project[] = [
     tint: "violet",
     overview: {
       summary:
-        "Ideal is a US marketplace where brands and users buy, sell live, and sell via video. It runs on a multi-tenant base that also powers sibling white-label storefronts (Marchecentrale, Wonking). As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work on the shared base.",
+        "Ideal is a US marketplace where brands and users buy, sell live, and sell via video. As part of a 2-person frontend team building the storefront end-to-end, I owned the Social module — the feed, stories and store profiles — and the Live-selling module built on LiveKit, and earlier did the first Stripe checkout integration plus PDP and homepage-responsiveness work.",
       role: "Frontend Developer · 2-person frontend team (end-to-end)",
-      timeline: "2023–2024 · 3Embed (multi-tenant marketplace)",
-      platform: "Multi-tenant base — Ideal + sibling storefronts",
+      timeline: "2023–2024 · 3Embed (Ideal)",
+      platform: "Ideal marketplace",
       highlights: [
         "Social module — feed, stories and store profiles where users post and follow.",
         "Live-selling module on LiveKit — real-time video streams where viewers shop.",
-        "One multi-tenant base powering Ideal plus sibling white-label storefronts.",
-        "First Stripe checkout integration, plus PDP and homepage-responsiveness work on the shared base.",
+        "First Stripe checkout integration, plus PDP and homepage-responsiveness work.",
       ],
       features: [
         { title: "Social feed & stories", body: "Feed, stories and posts on store profiles — the social side of the marketplace." },
         { title: "Live selling (LiveKit)", body: "Real-time live video streams where sellers showcase and viewers shop." },
-        { title: "Shops, PLP & PDP", body: "Store listings and product pages on the shared multi-tenant base." },
+        { title: "Shops, PLP & PDP", body: "Store listings and product pages across the marketplace." },
         { title: "Checkout (Stripe)", body: "Stripe-powered checkout — my first end-to-end payment integration." },
       ],
       stack: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "styled-components", "SCSS/Sass", "LiveKit", "Stripe", "Typesense", "MQTT", "Firebase"],

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
@@ -33,25 +32,49 @@ const icons: Record<string, ReactNode> = {
 export function About() {
   return (
     <Section id="about">
-      <SectionHeader
-        label="About"
-        title={`${about.headline[0]} ${about.headline[1]}`}
-        subtitle={about.body}
-      />
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {about.cards.map((card, i) => (
-          <Reveal key={card.title} delay={i * 80} className="h-full">
-            <div className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-indigo/40">
-              <IconBadge className="size-10 rounded-xl shadow-sm transition-transform group-hover:scale-110">
-                {icons[card.icon]}
-              </IconBadge>
-              <div>
-                <h3 className="text-base font-semibold text-ink">{card.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{card.sub}</p>
+      <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <Reveal>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-muted uppercase">
+            <span className="size-1.5 rounded-full bg-indigo" aria-hidden="true" />
+            About
+          </p>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight text-title md:text-6xl">
+            {about.headline[0]} <span className="gradient-text">{about.headline[1]}</span>
+          </h2>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
+            {about.intro.map((para) => (
+              <p key={para.slice(0, 24)}>{para}</p>
+            ))}
+          </div>
+          <dl className="mt-8 grid grid-cols-2 gap-3">
+            {about.facts.map((f) => (
+              <div key={f.label} className="rounded-xl border border-line bg-panel px-4 py-3">
+                <dt className="text-xs font-medium tracking-wide text-muted uppercase">{f.label}</dt>
+                <dd className="mt-1 text-base font-semibold text-ink">{f.value}</dd>
               </div>
-            </div>
-          </Reveal>
-        ))}
+            ))}
+          </dl>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {about.cards.map((card, i) => (
+            <Reveal key={card.title} delay={i * 80} className="h-full">
+              <div className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">
+                <span
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <IconBadge className="size-11 rounded-xl shadow-sm transition-transform group-hover:scale-110">
+                  {icons[card.icon]}
+                </IconBadge>
+                <div>
+                  <h3 className="text-lg font-semibold text-ink">{card.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{card.sub}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </Section>
   );
