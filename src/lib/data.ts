@@ -5,7 +5,7 @@ export const site = {
   initials: "AS",
   role: "Frontend Developer",
   tagline:
-    "I work on fast, SEO-friendly commerce platforms — e-commerce, B2B and food-ordering — with React and Next.js, as part of a team building production apps that stay quick at scale.",
+    "I build fast, SEO-friendly commerce platforms — marketplaces, B2B and social + live shopping — with React and Next.js, shipping production features that real customers use every day.",
   availability: "Open to work — On-site · Hybrid · Remote",
   email: "singhanubhav1958@gmail.com",
   location: "Surat, Gujarat, India",
@@ -20,7 +20,7 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For nearly 4 years I've been building production commerce platforms — e-commerce, B2B and food-ordering — with React, Next.js and TypeScript. I focus on performance and SEO, and I've cut a lot of repeat work by building reusable component systems and leaning on AI-assisted tools — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — a live US marketplace with social and live shopping, B2B gifting and white-label storefronts — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code and Cursor Agent — so features ship faster without dropping code quality.",
   cards: [
     { icon: "gauge", title: "Performance", sub: "Core Web Vitals, lazy loading, caching" },
     { icon: "search", title: "SEO", sub: "SSR/SSG, schema, sitemaps" },
@@ -31,12 +31,12 @@ export const about = {
 
 /* ---- Key achievements (kept honest — drawn from real project work) ---- */
 export const achievements = [
-  "Contributed to 6 production storefronts spanning social + live commerce, e-commerce, B2B and food-ordering at 3Embed, built on Next.js, React and Redux.",
-  "Integrated payment gateways — Stripe and Razorpay — into production checkout flows.",
-  "Built real-time features including MQTT order updates and LiveKit live-shopping streams.",
-  "Focused on performance and SEO — Core Web Vitals, static generation, structured data and dynamic sitemaps.",
-  "Added instant search with Typesense and Algolia across multiple storefronts.",
-  "Used AI-assisted tools (Cursor, Claude, GitHub Copilot) to speed up delivery while keeping code quality.",
+  "Contributed to 6 production storefronts at 3Embed — a live US marketplace, social + live commerce, B2B gifting and white-label stores — on Next.js, React and Redux.",
+  "Owned the Social feed (shoppable video reels) and the Live shopping module (LiveKit video, MQTT chat) on the TrulyFree marketplace.",
+  "Built reusable page-builder sections so marketing teams change live pages without a code release, covered by Jest + React Testing Library tests.",
+  "Integrated payments (Stripe, Razorpay, Spreedly, Apple Pay, Google Pay) and instant search (Algolia, Typesense) into production storefronts.",
+  "Reviewed and merged team pull requests on Bitbucket, following a dev-first QA flow before production releases.",
+  "Worked AI-first with Claude Code, Cursor Agent and a Slack-based coding agent that edits the codebase and raises PRs.",
 ];
 
 export const experience = [
@@ -46,21 +46,22 @@ export const experience = [
     period: "Oct 2022 — Present",
     location: "Surat · On-site",
     points: [
-      "Built and maintained the frontend for 6 production commerce storefronts — social + live selling, food-ordering, B2B gifting and a membership marketplace — on 3Embed's multi-tenant Next.js platforms, as part of a small frontend team.",
-      "Improved performance and SEO via static generation, code-splitting, structured data and dynamic sitemaps.",
-      "Built reusable component libraries, Redux Toolkit state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
-      "Integrated payment gateways (Stripe, Razorpay), Typesense/Algolia instant search, MQTT real-time order updates, live shopping and Puck-based CMS builders.",
-      "Built end-to-end commerce flows — hamper builders and product customization — and extended React admin panels with self-serve modules for customization pricing and options, so business teams manage them without developer changes.",
+      "Built and maintained the frontend for 6 production commerce storefronts — a live US marketplace, social + live selling, B2B gifting and white-label stores — on multi-tenant Next.js platforms, as part of a small frontend team.",
+      "On TrulyFree (live US marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed and Live shopping modules, and delivered affiliate-portal features.",
+      "Improved performance and SEO via static generation and ISR, code-splitting, structured data and dynamic sitemaps.",
+      "Built reusable component libraries, Redux Toolkit / Redux-Saga state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
+      "Integrated payment gateways (Stripe, Razorpay, Spreedly), Algolia/Typesense search, MQTT real-time updates, LiveKit live shopping and Puck-based CMS builders.",
+      "Reviewed and merged pull requests, and shipped with Claude Code, Cursor Agent and a Slack-based AI coding agent that raises PRs.",
     ],
-    tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Stripe", "Typesense"],
+    tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Redux-Saga", "Algolia", "LiveKit", "Stripe", "Jest"],
   },
   {
     company: "MGITER, Navsari",
-    role: "B.E. — Engineering",
-    period: "Graduated 2022",
+    role: "B.E., Mechanical Engineering",
+    period: "2016 — 2020",
     location: "Navsari, Gujarat",
     points: [
-      "Mahatma Gandhi Institute of Technical Education and Research Center.",
+      "Mahatma Gandhi Institute of Technical Education and Research Center — CGPA 8.69 / 10.",
       "Wrote my first production code here — and never stopped.",
     ],
     tech: ["Fundamentals", "JavaScript", "Problem solving"],
@@ -77,7 +78,7 @@ export const coreSkills = [
 ];
 
 export const skillHighlights = {
-  body: "Worked on multi-gateway checkout (Stripe · Razorpay), instant search with Typesense & Algolia, real-time order updates over MQTT, LiveKit live-shopping and Puck-based CMS pages.",
+  body: "Worked on multi-gateway checkout (Stripe · Razorpay · Spreedly), instant search with Algolia & Typesense, real-time updates over MQTT, LiveKit live shopping, shoppable video reels and Puck-based CMS pages.",
   pills: ["Multi-tenant SaaS", "i18n / localization", "Static generation", "Design systems", "Core Web Vitals"],
 };
 
@@ -85,11 +86,11 @@ export const skillCategories = [
   { title: "Frontend & frameworks", icon: "code", pills: ["React", "Next.js (Pages + App Router)", "Server Components", "TypeScript", "JavaScript ES6+", "HTML5", "CSS3"] },
   { title: "State & data", icon: "data", pills: ["Redux Toolkit", "Redux-Saga", "RxJS", "TanStack Query", "Zustand", "Context API", "Zod"] },
   { title: "Styling & UI", icon: "paint", pills: ["Tailwind CSS", "shadcn/ui", "Radix UI", "Material-UI", "styled-components", "SCSS/Sass", "Framer Motion", "Swiper"] },
-  { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Typesense", "Puck CMS", "Builder.io", "i18next"] },
-  { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets"] },
+  { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Spreedly", "Apple / Google Pay", "Algolia", "Typesense", "Puck CMS", "Builder.io", "i18next"] },
+  { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets", "HLS video"] },
   { title: "Auth & backend", icon: "server", pills: ["Google / Facebook OAuth", "Firebase", "Supabase", "JWT", "Node.js", "REST APIs", "GraphQL"] },
-  { title: "Tooling & DevOps", icon: "shield", pills: ["Git", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
-  { title: "AI-assisted", icon: "rocket", pills: ["Cursor", "Claude", "GitHub Copilot", "Prompt engineering"] },
+  { title: "Testing & DevOps", icon: "shield", pills: ["Jest", "React Testing Library", "Git", "Code review", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
+  { title: "AI-assisted", icon: "rocket", pills: ["Claude Code", "Cursor Agent", "Slack AI agent", "GitHub Copilot", "Prompt engineering"] },
 ];
 
 export type ProjectShot = { label: string; src?: string };
@@ -116,6 +117,10 @@ export type Project = {
   tint: "indigo" | "cyan" | "violet";
   /** Rich in-page case study shown in the macOS-style overview modal. */
   overview?: ProjectOverview;
+  /** 2–3 short "what I built" lines shown on the card for quick scanning. */
+  impact?: string[];
+  /** Shows a "Live in production" badge on the card. */
+  live?: boolean;
 };
 
 const projectList: Project[] = [
@@ -163,6 +168,11 @@ const projectList: Project[] = [
     kind: "corporate gifting SaaS",
     description:
       "A B2B corporate-gifting storefront on the multi-tenant Qykly platform. Businesses browse a curated catalog, build their own premium gift hampers and customize products, then check out with GST-ready billing and delivery or pickup. A Puck-driven homepage, PLP, PDP, hamper and product-customization flows and checkout, plus a React admin with pricing and customization modules. Next.js App Router with Redux Toolkit, a Puck page builder, Typesense instant search, i18next localization and a custom type-safe form system.",
+    impact: [
+      "Built the build-your-own-hamper flow and product customization for corporate gifts.",
+      "Delivered the Puck homepage, PLP, PDP and GST-ready checkout end-to-end.",
+      "Added 3 self-serve admin modules so the business manages pricing without a developer.",
+    ],
     tech: ["Next.js 14", "TypeScript", "Redux Toolkit", "Radix UI", "Framer Motion", "Zod", "i18next", "Puck", "Docker"],
     image: "/projects/qykly-home.webp",
     shots: [
@@ -202,6 +212,12 @@ const projectList: Project[] = [
     kind: "marketplace",
     description:
       "A US social + live-selling marketplace — buy and sell from brands and users, sell live and sell via video. Built end-to-end by a 2-person frontend team; I owned the Social module (feed, stories, store profiles) and the LiveKit-powered Live-selling experience, on a multi-tenant base that also powers sibling white-label storefronts.",
+    impact: [
+      "Owned the Social module — feed, stories and store profiles.",
+      "Built LiveKit-powered live selling where viewers shop in real time.",
+      "Did the first Stripe checkout on the shared multi-tenant base.",
+    ],
+    live: true,
     tech: ["Next.js 12", "React", "JavaScript", "Redux-Saga", "Material-UI", "LiveKit", "Stripe", "Typesense", "MQTT"],
     image: "/projects/ideal-home.webp",
     shots: [
@@ -234,12 +250,18 @@ const projectList: Project[] = [
   },
   {
     name: "TrulyFree",
-    url: "https://trulyfree.com/",
+    url: "https://www.trulyfree.com/",
     category: "E-commerce",
-    kind: "membership marketplace",
+    kind: "marketplace + affiliate portal",
     description:
-      "A large US membership marketplace. I joined the existing storefront team to migrate the social experience from v1 to v2 — reworking the social flow's UI and wiring it to updated APIs — and to build out the live-selling module, as part of a 5-person frontend team on a production codebase.",
-    tech: ["Next.js 12", "React 18", "Redux-Saga", "LiveKit", "REST APIs", "SCSS/Sass"],
+      "A live US marketplace for non-toxic products, plus Sherpa — the partner portal where creators share links, join brand campaigns and earn commission on the orders they bring in.",
+    impact: [
+      "Owned the Social feed (shoppable video reels) and the Live shopping module (LiveKit video, MQTT chat, buy during the stream).",
+      "Built page-builder home-page sections and SEO-ready listing pages with ISR and Algolia search.",
+      "Delivered partner-portal features — campaign marketplace, flat-fee deal negotiation, content upload and rewards.",
+    ],
+    live: true,
+    tech: ["Next.js", "React", "Redux-Saga", "Puck", "Algolia", "LiveKit", "MQTT", "HLS.js", "Jest"],
     image: "/projects/truly-home.webp",
     shots: [
       { label: "plp", src: "/projects/truly-shop.webp" },
@@ -250,35 +272,38 @@ const projectList: Project[] = [
     tint: "cyan",
     overview: {
       summary:
-        "TrulyFree is a large US membership marketplace for non-toxic products. I joined the existing storefront team to migrate the social experience from v1 to v2 — reworking the social flow's UI and wiring it to the updated v2 APIs — and to build out the live-selling module. Worked as part of a 5-person frontend team on a production Next.js / Redux-Saga codebase.",
+        "TrulyFree is a large US membership marketplace for non-toxic products that takes real customer orders, with a companion partner portal (Sherpa) where creators and affiliates earn commission. On the customer site I owned the Social feed and the Live shopping module, built page-builder home-page sections and SEO-ready listing pages, and contributed to cart, checkout and order pages. On the partner portal I built campaign discovery, deal negotiation and dashboard features. I also reviewed and merged team pull requests and worked AI-first with Claude Code and Cursor Agent.",
       role: "Frontend Developer · 5-person frontend team",
-      timeline: "2023–2024 · 3Embed (TrulyFree)",
-      platform: "TrulyFree marketplace",
+      timeline: "2023–2026 · 3Embed (TrulyFree)",
+      platform: "Customer storefront + Sherpa partner portal",
       highlights: [
-        "Migrated the social experience from v1 to v2 — UI rework plus updated API integration.",
-        "Built out the live-selling module on the storefront.",
-        "Worked within an established 5-person frontend team on a large production codebase.",
+        "Social feed — vertical, shoppable video reels with HLS playback, comments, follows and post creation (in-browser video trim).",
+        "Live shopping — LiveKit video for guests and members, real-time MQTT chat, likes and pinned products, and Buy Now without leaving the stream.",
+        "Home page as reusable page-builder sections that marketing rearranges without a code release, with Jest + React Testing Library tests.",
+        "SEO-ready category, brand and search pages with ISR, JSON-LD and Algolia; contributions to cart, checkout (Spreedly, Apple Pay, Google Pay) and orders.",
+        "Partner portal — campaign marketplace with filters, flat-fee deal negotiation, content upload, sample requests and rewards.",
       ],
       features: [
-        { title: "Social v2", body: "Rebuilt the social flow's UI and connected it to the updated v2 APIs." },
-        { title: "Live selling", body: "Contributed the live-selling module — real-time video shopping on the storefront." },
-        { title: "Production storefront", body: "Feature and UI work across a large, live US marketplace." },
+        { title: "Social feed", body: "Trending and Following reels, scroll-snap autoplay, HLS video, comments, follows and shop-the-reel." },
+        { title: "Live shopping", body: "LiveKit streams, MQTT chat and viewer events, live product shelf and in-stream checkout." },
+        { title: "Home & listings", body: "Page-builder home sections, ISR listing pages, JSON-LD schema and Algolia search." },
+        { title: "Partner portal", body: "Campaigns, deal negotiation and creator rewards that tie shared links to commissions." },
       ],
-      stack: ["Next.js 12", "React 18", "Redux-Saga", "LiveKit", "REST APIs", "SCSS/Sass"],
+      stack: ["Next.js", "React 18", "Redux-Saga", "Puck", "Algolia", "LiveKit", "MQTT", "HLS.js", "Spreedly", "Material-UI", "Ant Design", "Jest", "React Testing Library"],
     },
-    // tint kept in the indigo/cyan family for a consistent, symmetric palette
   },
+
 ];
 
 // Display order for the Projects section — edit this list to reorder.
-// TrulyFree hidden for now — its entry is kept in projectList above; re-add "TrulyFree" here to show it again.
-const projectOrder = ["Qykly", "Paris Panini", "Ideal"];
+// Paris Panini is hidden for now — its entry is kept in projectList above; add "Paris Panini" here to show it again.
+const projectOrder = ["TrulyFree", "Qykly", "Ideal"];
 export const projects: Project[] = projectOrder
   .map((n) => projectList.find((p) => p.name === n))
   .filter((p): p is Project => Boolean(p));
 
 export const stats = [
-  { value: 3.9, suffix: "+", label: "Years experience" },
+  { value: 4, suffix: "+", label: "Years experience" },
   { value: 6, suffix: "+", label: "Projects shipped" },
   { value: 10, suffix: "+", label: "Integrations shipped" },
   { value: 6, suffix: "", label: "Production storefronts" },

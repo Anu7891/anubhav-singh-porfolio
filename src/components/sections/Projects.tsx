@@ -88,12 +88,37 @@ function Body({ p, index, onOpenOverview }: { p: Project; index: number; onOpenO
   const num = String(index + 1).padStart(2, "0");
   return (
     <div className="flex flex-col justify-center p-5 sm:p-7 md:p-10">
-      <p className="mb-3.5 flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.12em] text-indigo uppercase">
+      <p className="mb-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] tracking-[0.12em] text-indigo uppercase">
         <span className="rounded-md border border-line px-2 py-0.5 text-muted">{num}</span>
         {p.category} <span className="text-muted">/ {p.kind}</span>
       </p>
-      <h3 className="text-2xl font-bold tracking-tight text-ink md:text-3xl">{p.name}</h3>
-      <p className="mt-3 line-clamp-3 leading-relaxed text-muted md:line-clamp-none">{p.description}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h3 className="text-2xl font-bold tracking-tight text-ink md:text-3xl">{p.name}</h3>
+        {p.live ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11.5px] font-medium text-emerald-500">
+            <span className="relative flex size-1.5" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+            </span>
+            Live in production
+          </span>
+        ) : null}
+      </div>
+      {p.overview?.role ? <p className="mt-1.5 text-sm text-muted">{p.overview.role}</p> : null}
+      <p className={`mt-3 leading-relaxed text-muted ${p.impact?.length ? "line-clamp-2" : "line-clamp-3 md:line-clamp-none"}`}>{p.description}</p>
+      {p.impact?.length ? (
+        <div className="mt-4">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">What I built</p>
+          <ul className="mt-2.5 grid gap-2">
+            {p.impact.map((line) => (
+              <li key={line} className="flex gap-2.5 text-[14.5px] leading-relaxed text-ink/90">
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-indigo" aria-hidden="true" />
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <ul className="mt-4 flex flex-wrap gap-2">
         {p.tech.map((t) => (
           <Tag key={t}>{t}</Tag>
@@ -352,7 +377,7 @@ export function Projects() {
       <SectionHeader
         label="Selected work"
         title="Projects I've worked on."
-        subtitle="Commerce storefronts I've worked on at 3Embed — e-commerce, B2B and food-ordering — as part of a small team."
+        subtitle="Production commerce platforms I've built at 3Embed — a live US marketplace, B2B gifting and social + live commerce. Open any project for the full case study."
       />
       {/* Mobile: full-bleed swipe carousel. md+: stacked rows. */}
       <div className="mt-12 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-0 md:flex-col md:gap-7 md:overflow-visible md:px-0 md:pb-0">

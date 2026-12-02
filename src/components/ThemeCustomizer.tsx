@@ -62,8 +62,16 @@ export function ThemeCustomizer() {
   // First-visit nudge so visitors discover they can recolour the site.
   useEffect(() => {
     if (localStorage.getItem(KEY_HINT)) return;
-    const t = setTimeout(() => setHint(true), 1600);
-    return () => clearTimeout(t);
+    const show = setTimeout(() => setHint(true), 1600);
+    // Don't leave the bubble over the content: it hides itself after a few seconds.
+    const hide = setTimeout(() => {
+      setHint(false);
+      localStorage.setItem(KEY_HINT, "1");
+    }, 9600);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
   }, []);
 
   const dismissHint = () => {
@@ -138,7 +146,7 @@ export function ThemeCustomizer() {
         {hint && !open ? (
           <div
             role="status"
-            className="absolute bottom-1.5 left-16 w-max max-w-[220px] animate-fade-in rounded-2xl border border-line bg-bg px-3.5 py-2.5 shadow-xl"
+            className="absolute bottom-1.5 left-16 hidden w-max max-w-[220px] animate-fade-in sm:block rounded-2xl border border-line bg-bg px-3.5 py-2.5 shadow-xl"
           >
             <p className="text-[13px] font-medium text-ink">🎨 Make it yours</p>
             <p className="mt-0.5 text-xs text-muted">Pick an accent — the whole site recolours live.</p>
