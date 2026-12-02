@@ -7,8 +7,7 @@ import { sideBuilds, type SideBuild } from "@/lib/data";
 
 const statusStyle: Record<SideBuild["status"], string> = {
   Live: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600",
-  "Code on GitHub": "border-line bg-panel-strong text-muted",
-  "In progress": "border-amber-500/30 bg-amber-500/10 text-amber-600",
+  "Coming soon": "border-amber-500/30 bg-amber-500/10 text-amber-600",
 };
 
 /* Small drawn previews for builds without screenshots — honest sketches of what the app does. */
@@ -41,28 +40,6 @@ function KanbanPreview() {
   );
 }
 
-function EnginePreview() {
-  const steps = [
-    { k: "Your data", v: "income · expenses · goals" },
-    { k: "Finance engine", v: "evaluateGoal() → ₹26,667 / month" },
-    { k: "Claude explains", v: "“Save ₹26,667 a month to reach ₹5 lakh”" },
-  ];
-  return (
-    <div className="flex h-full flex-col justify-center gap-2 p-4 font-mono text-[11px]" aria-hidden="true">
-      {steps.map((s, i) => (
-        <div key={s.k}>
-          <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-panel px-3 py-2">
-            <span className="font-semibold text-ink">{s.k}</span>
-            <span className="truncate text-muted">{s.v}</span>
-          </div>
-          {i < steps.length - 1 ? <div className="ml-4 h-2 w-px bg-indigo/60" /> : null}
-        </div>
-      ))}
-      <p className="mt-1 text-emerald-600">✓ 149 tests passing · 96% coverage</p>
-    </div>
-  );
-}
-
 function Preview({ build }: { build: SideBuild }) {
   return (
     <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-gradient-to-br from-indigo/10 via-transparent to-cyan/10">
@@ -71,13 +48,11 @@ function Preview({ build }: { build: SideBuild }) {
           src={build.image}
           alt={`${build.name} screenshot`}
           fill
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
-      ) : build.preview === "kanban" ? (
-        <KanbanPreview />
       ) : (
-        <EnginePreview />
+        <KanbanPreview />
       )}
     </div>
   );
@@ -99,7 +74,7 @@ export function SideBuilds() {
         title="Things I build after work."
         subtitle="Personal projects where I own everything — product, frontend, backend and deploy."
       />
-      <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {sideBuilds.map((b, i) => (
           <Reveal key={b.name} delay={i * 90} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">
@@ -137,7 +112,14 @@ export function SideBuilds() {
                     >
                       Try live demo <ArrowIcon />
                     </a>
-                  ) : null}
+                  ) : (
+                    <span
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-dashed border-line px-4 py-2 text-sm font-semibold text-muted"
+                      aria-disabled="true"
+                    >
+                      Live demo coming soon
+                    </span>
+                  )}
                   <a
                     href={b.repo}
                     target="_blank"

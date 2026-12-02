@@ -340,14 +340,14 @@ export const navLinks = [
 /* ---- Side builds: personal projects from github.com/Anu7891 (honest status on each) ---- */
 export type SideBuild = {
   name: string;
-  status: "Live" | "Code on GitHub" | "In progress";
+  status: "Live" | "Coming soon";
   why: string;
   description: string;
   points: string[];
   stack: string[];
   repo: string;
   live?: string;
-  preview: "image" | "kanban" | "engine";
+  preview: "image" | "kanban";
   image?: string;
 };
 
@@ -369,8 +369,24 @@ export const sideBuilds: SideBuild[] = [
     image: "/projects/invoice-editor.webp",
   },
   {
+    name: "snip — Link Shortener",
+    status: "Live",
+    why: "A small, fast link shortener with custom endings and QR codes.",
+    description: "Shorten a link, pick your own ending, get a QR code and see how many times each link was opened.",
+    points: [
+      "Custom endings with validation and an atomic \"already taken\" check in Redis",
+      "Click tracking, downloadable QR codes and a searchable list of your links",
+      "Serverless API on Vercel, light / dark theme and keyboard shortcuts",
+    ],
+    stack: ["React 18", "TypeScript", "Vite", "Vercel Functions", "Upstash Redis", "Vitest"],
+    repo: "https://github.com/Anu7891/link-shortener",
+    live: "https://link-shortener-umber-phi.vercel.app",
+    preview: "image",
+    image: "/projects/snip-home.webp",
+  },
+  {
     name: "FlowPilot",
-    status: "Code on GitHub",
+    status: "Coming soon",
     why: "Built to learn the full stack behind the frontends I ship every day.",
     description: "A full-stack project-management app — workspaces, a drag-and-drop task board, comments, invitations and notifications.",
     points: [
@@ -381,19 +397,5 @@ export const sideBuilds: SideBuild[] = [
     stack: ["Next.js 14", "TypeScript", "TanStack Query", "Prisma", "PostgreSQL", "Zod"],
     repo: "https://github.com/Anu7891/flowpilot-app",
     preview: "kanban",
-  },
-  {
-    name: "AI Personal Finance",
-    status: "In progress",
-    why: "An AI finance copilot that explains your money but never invents a number.",
-    description: "Every figure comes from tested TypeScript functions; the AI only turns those results into plain language.",
-    points: [
-      "Phase 1 done: cash-flow, budget and goal engine in pure TypeScript",
-      "149 unit tests with 96% coverage pin every calculation",
-      "Next: database, API and Claude-powered explanations",
-    ],
-    stack: ["Next.js", "TypeScript", "Vitest", "Playwright", "Prisma", "Claude API"],
-    repo: "https://github.com/Anu7891/ai-personal-finance",
-    preview: "engine",
   },
 ];
