@@ -5,7 +5,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const url = "https://anubhav-singh-porfolio.vercel.app";
+const url = "https://anubhavsingh-portfolio.vercel.app";
 // Title ~52 chars and description ~148 chars — both inside Google's display limits.
 const title = "Anubhav Singh — Frontend Developer | React & Next.js";
 const description =
