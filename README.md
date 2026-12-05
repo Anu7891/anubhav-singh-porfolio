@@ -1,6 +1,6 @@
 # Anubhav Singh — Frontend Developer Portfolio
 
-**Live site:** [anubhav-singh-porfolio.vercel.app](https://anubhav-singh-porfolio.vercel.app/)
+**Live site:** [anubhavsingh-portfolio.vercel.app](https://anubhavsingh-portfolio.vercel.app/)
 
 A fast, accessible portfolio for a Frontend Developer with 4+ years of experience building production
 commerce platforms in React and Next.js. It includes case studies of live projects, a résumé preview, a
